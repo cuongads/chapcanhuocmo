@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chắp Cánh Ước Mơ Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#123cff;--text:#667085;--muted:#98a2b3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  min-height:100svh;
+  padding:max(28px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#fff;
+  color:var(--blue);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:50% auto auto 50%;
+  width:min(720px,120vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(18,60,255,.09),rgba(18,60,255,.025) 48%,transparent 72%);
+  pointer-events:none;
+}
+.container{
+  position:relative;
+  z-index:1;
+  width:min(100%,680px);
+  text-align:center;
+}
+.logo{
+  display:block;
+  width:min(340px,66vw);
+  height:auto;
+  margin:0 auto clamp(34px,6vh,52px);
+  animation:float 5s ease-in-out infinite;
+}
+h1{
+  max-width:620px;
+  margin:0 auto;
+  font-size:clamp(28px,4vw,42px);
+  line-height:1.16;
+  font-weight:500;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.line{
+  width:64px;
+  height:2px;
+  margin:28px auto;
+  border-radius:999px;
+  background:var(--blue);
+  opacity:.18;
+}
+p{
+  max-width:520px;
+  margin:0 auto;
+  font-size:clamp(16px,2vw,18px);
+  line-height:1.65;
+  color:var(--text);
+  text-wrap:balance;
+}
+footer{
+  margin-top:clamp(42px,7vh,60px);
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:560px){
+  body{padding-left:22px;padding-right:22px}
+  .logo{width:min(220px,58vw);margin-bottom:34px}
+  h1{font-size:28px;line-height:1.22;letter-spacing:-.025em}
+  .line{margin:22px auto}
+  p{max-width:310px;font-size:16px;line-height:1.6}
+  footer{margin-top:42px;font-size:10px;letter-spacing:.08em}
+}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+</style>
+</head>
+<body>
+  <main class="container">
+    <img src="logo.png" class="logo" alt="Chắp Cánh Ước Mơ Việt Nam">
+    <h1>Chúng tôi đang nâng cấp Website</h1>
+    <div class="line" aria-hidden="true"></div>
+    <p>Hẹn gặp lại bạn sớm.</p>
+    <footer>© Chắp Cánh Ước Mơ Việt Nam</footer>
+  </main>
+</body>
+</html>
