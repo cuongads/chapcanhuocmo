@@ -1,102 +1,637 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Chắp Cánh Ước Mơ Việt Nam</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--blue:#123cff;--text:#667085;--muted:#98a2b3}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100%}
-body{
-  min-height:100svh;
-  padding:max(28px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  background:#fff;
-  color:var(--blue);
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:50% auto auto 50%;
-  width:min(720px,120vw);
-  aspect-ratio:1;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(18,60,255,.09),rgba(18,60,255,.025) 48%,transparent 72%);
-  pointer-events:none;
-}
-.container{
-  position:relative;
-  z-index:1;
-  width:min(100%,680px);
-  text-align:center;
-}
-.logo{
-  display:block;
-  width:min(340px,66vw);
-  height:auto;
-  margin:0 auto clamp(34px,6vh,52px);
-  animation:float 5s ease-in-out infinite;
-}
-h1{
-  max-width:620px;
-  margin:0 auto;
-  font-size:clamp(28px,4vw,42px);
-  line-height:1.16;
-  font-weight:500;
-  letter-spacing:-.035em;
-  text-wrap:balance;
-}
-.line{
-  width:64px;
-  height:2px;
-  margin:28px auto;
-  border-radius:999px;
-  background:var(--blue);
-  opacity:.18;
-}
-p{
-  max-width:520px;
-  margin:0 auto;
-  font-size:clamp(16px,2vw,18px);
-  line-height:1.65;
-  color:var(--text);
-  text-wrap:balance;
-}
-footer{
-  margin-top:clamp(42px,7vh,60px);
-  font-size:12px;
-  line-height:1.5;
-  color:var(--muted);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media (max-width:560px){
-  body{padding-left:22px;padding-right:22px}
-  .logo{width:min(220px,58vw);margin-bottom:34px}
-  h1{font-size:28px;line-height:1.22;letter-spacing:-.025em}
-  .line{margin:22px auto}
-  p{max-width:310px;font-size:16px;line-height:1.6}
-  footer{margin-top:42px;font-size:10px;letter-spacing:.08em}
-}
-@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1239ef">
+  <meta name="description" content="Chắp Cánh Ước Mơ Việt Nam - hành trình thiện nguyện từ năm 2005 và chương trình hỗ trợ học sinh Phú Yên 2026.">
+  <title>Chắp Cánh Ước Mơ Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1239ef;--blue-deep:#0b247f;--blue-soft:#eef2ff;--sky:#f7f9ff;
+      --ink:#15213d;--muted:#69738d;--line:#dfe5fb;--white:#fff;--warm:#fff9f2;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    img{display:block;max-width:100%}
+    .shell{width:min(calc(100% - 40px),var(--max));margin:auto}
+
+    .nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(18,57,239,.08)}
+    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--blue-deep);font-family:"Be Vietnam Pro";font-weight:700;font-size:14px;line-height:1.3}
+    .brand img{width:44px;height:44px;object-fit:contain}
+    .nav-links{display:flex;gap:25px;color:#58627c;font-size:14px;align-items:center}
+    .nav-links a{position:relative}
+    .nav-links a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:var(--blue);transition:.25s}
+    .nav-links a:hover:after{right:0}
+    .nav-cta{padding:10px 16px;border-radius:999px;background:var(--blue);color:#fff!important;font-weight:600}
+    .menu-btn{display:none;border:0;background:transparent;width:42px;height:42px;padding:0;cursor:pointer}
+    .menu-btn span{display:block;width:22px;height:2px;background:var(--blue-deep);margin:5px auto}
+
+    .hero{position:relative;min-height:100svh;padding:130px 0 88px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#f9fbff 0%,#fff 86%)}
+    .hero:before{content:"";position:absolute;width:800px;height:800px;border-radius:50%;right:-280px;top:-310px;background:radial-gradient(circle,rgba(60,96,255,.18),rgba(60,96,255,.04) 45%,transparent 70%)}
+    .hero:after{content:"";position:absolute;left:-12%;right:-12%;height:220px;bottom:-135px;background:#eef2ff;border-radius:50% 50% 0 0/100% 100% 0 0}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:70px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:34px;height:1px;background:currentColor}
+    h1{margin:0;font-family:"Be Vietnam Pro";font-size:clamp(46px,6vw,80px);line-height:1.08;letter-spacing:-.05em;color:var(--blue-deep)}
+    .hero h1 span{color:var(--blue)}
+    .hero-copy{max-width:650px;margin:28px 0 0;color:var(--muted);font-size:18px;line-height:1.8}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{min-height:50px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;transition:.25s;border:0;cursor:pointer}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 16px 36px rgba(18,57,239,.18)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(18,57,239,.24)}
+    .btn-ghost{color:var(--blue-deep);border:1px solid var(--line);background:#fff}
+    .hero-visual{position:relative;min-height:520px;display:grid;place-items:center}
+    .hero-visual:before,.hero-visual:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(18,57,239,.12)}
+    .hero-visual:before{width:455px;height:455px}.hero-visual:after{width:555px;height:555px}
+    .logo-stage{position:relative;width:390px;height:390px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 30px 90px rgba(20,48,146,.12)}
+    .logo-stage img{width:345px;filter:drop-shadow(0 14px 28px rgba(18,57,239,.12))}
+    .floating-note{position:absolute;right:0;bottom:58px;width:205px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.92);border:1px solid rgba(18,57,239,.1);box-shadow:0 20px 50px rgba(30,48,109,.1);color:var(--muted);font-size:13px;line-height:1.6}
+    .floating-note strong{display:block;color:var(--blue);font-size:22px;font-family:"Be Vietnam Pro";margin-bottom:2px}
+
+    section{padding:112px 0}
+    .kicker{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+    .title{font-family:"Be Vietnam Pro";font-size:clamp(34px,4.5vw,56px);line-height:1.14;letter-spacing:-.04em;margin:0;color:var(--blue-deep)}
+    .copy{font-size:17px;line-height:1.85;color:var(--muted);margin:24px 0 0}
+
+    /* Featured campaign */
+    .campaign{padding:0;background:var(--blue-soft)}
+    .campaign-wrap{position:relative;transform:translateY(-1px)}
+    .campaign-hero{position:relative;min-height:690px;display:flex;align-items:flex-end;overflow:hidden;background:#0b247f}
+    .campaign-hero:before{content:"";position:absolute;inset:0;background:
+      linear-gradient(90deg,rgba(8,28,105,.94) 0%,rgba(8,28,105,.78) 43%,rgba(8,28,105,.25) 72%,rgba(8,28,105,.05) 100%),
+      url("assets/survey/survey-01.jpg") center 42%/cover no-repeat}
+    .campaign-hero:after{content:"";position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(transparent,rgba(5,18,70,.45))}
+    .campaign-intro{position:relative;z-index:2;padding:92px 0 80px;color:#fff}
+    .campaign-badge{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+    .campaign-badge:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffdb7a;box-shadow:0 0 0 5px rgba(255,219,122,.16)}
+    .campaign-intro h2{max-width:800px;margin:24px 0 20px;font-family:"Be Vietnam Pro";font-size:clamp(38px,5.5vw,70px);line-height:1.08;letter-spacing:-.05em}
+    .campaign-intro p{max-width:710px;margin:0;color:rgba(255,255,255,.8);font-size:18px;line-height:1.8}
+    .campaign-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+    .campaign-meta span{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:13px}
+    .campaign-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn-light{background:#fff;color:var(--blue)}
+    .btn-outline-light{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff}
+
+    .appeal{background:#fff}
+    .appeal-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:78px;align-items:start}
+    .appeal-sticky{position:sticky;top:112px}
+    .appeal-lead{font-family:"Be Vietnam Pro";font-size:clamp(27px,3vw,41px);line-height:1.45;letter-spacing:-.03em;color:var(--blue-deep);margin:0}
+    .appeal-body p{margin:0 0 22px;color:#5e6881;font-size:17px;line-height:1.9}
+    .appeal-body p:first-child:first-letter{float:left;font-family:"Be Vietnam Pro";font-size:70px;line-height:.9;padding:7px 10px 0 0;color:var(--blue);font-weight:600}
+
+    .survey{background:var(--sky);overflow:hidden}
+    .survey-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:end;margin-bottom:48px}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:300px 300px;gap:14px}
+    .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:#e7ebf7}
+    .gallery figure:first-child{grid-row:1/3}
+    .gallery figure:nth-child(4){grid-column:2/4}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+    .gallery figure:hover img{transform:scale(1.035)}
+    .gallery-note{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.65}
+
+    .needs{background:#fff}
+    .needs-head{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:end}
+    .budget-total{margin-top:48px;padding:38px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+    .budget-total span{color:var(--muted);font-size:15px}.budget-total strong{font-family:"Be Vietnam Pro";font-size:clamp(40px,6vw,72px);letter-spacing:-.055em;color:var(--blue)}
+    .needs-list{margin-top:34px}
+    .need{display:grid;grid-template-columns:72px 1fr auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid #e8ecf8}
+    .need-index{font-family:"Be Vietnam Pro";font-size:13px;color:#9aa4bc}
+    .need-title{font-weight:600;color:var(--ink);line-height:1.5}
+    .need-note{display:block;margin-top:5px;color:var(--muted);font-size:13px;font-weight:400}
+    .need-price{font-family:"Be Vietnam Pro";font-weight:600;color:var(--blue-deep);white-space:nowrap}
+
+    .donate{background:linear-gradient(145deg,#0d2bb5,#1239ef 60%,#3156ff);color:#fff;position:relative;overflow:hidden}
+    .donate:before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-300px;top:-350px;border:1px solid rgba(255,255,255,.16)}
+    .donate-grid{position:relative;display:grid;grid-template-columns:.82fr 1.18fr;gap:75px;align-items:start}
+    .donate .kicker{color:#cbd5ff}.donate .title{color:#fff}.donate .copy{color:rgba(255,255,255,.75)}
+    .bank{background:#fff;color:var(--ink);border-radius:30px;padding:34px;box-shadow:0 30px 80px rgba(4,17,77,.2)}
+    .bank-label{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+    .bank-name{font-family:"Be Vietnam Pro";font-size:22px;color:var(--blue-deep);font-weight:600}
+    .account-row{margin:28px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .account-no{font-family:"Be Vietnam Pro";font-size:clamp(24px,3.2vw,38px);letter-spacing:.04em;color:var(--blue);font-weight:700}
+    .copy-btn{border:1px solid var(--line);background:var(--blue-soft);color:var(--blue);padding:11px 15px;border-radius:999px;font-weight:600;cursor:pointer}
+    .bank-details{display:grid;gap:14px;color:#536079;font-size:14px;line-height:1.6}
+    .bank-details strong{color:var(--ink)}
+    .contacts{margin-top:28px;display:grid;gap:12px}
+    .contact{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75);font-size:14px}
+    .contact strong{color:#fff}
+
+    .belief{position:relative;background:var(--blue-soft);padding:92px 0}
+    .belief-inner{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px;align-items:start}
+    .belief-mark{font-family:Georgia,serif;font-size:160px;line-height:.8;color:#c9d4ff}
+    .belief-quote{margin:0;font-family:"Be Vietnam Pro";font-size:clamp(27px,3.1vw,44px);line-height:1.5;letter-spacing:-.03em;color:#20336d}
+
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:78px;align-items:center}
+    .photo-wrap{position:relative}.photo-wrap:before{content:"";position:absolute;inset:32px -26px -28px 34px;border-radius:50px 18px 50px 18px;background:#e9eeff;z-index:-1}
+    .about-photo{overflow:hidden;border-radius:48px 18px 48px 18px;aspect-ratio:4/3;box-shadow:0 28px 75px rgba(21,33,61,.12)}
+    .about-photo img{width:100%;height:100%;object-fit:cover}
+    .promise{margin-top:30px;padding:22px 0 22px 28px;border-left:2px solid var(--blue);font-family:"Be Vietnam Pro";font-size:20px;line-height:1.65;color:var(--blue-deep);font-weight:600}
+
+    .impact{position:relative;background:linear-gradient(145deg,#0f2fc8 0%,#1239ef 58%,#3156ff 100%);color:#fff;overflow:hidden}
+    .impact:before{content:"";position:absolute;width:640px;height:640px;right:-250px;bottom:-320px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+    .impact .kicker{color:#cbd5ff}.impact .title{color:#fff}.impact .copy{color:rgba(255,255,255,.74)}
+    .stats-ribbon{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+    .stat{padding:34px 26px 36px;min-height:175px;border-right:1px solid rgba(255,255,255,.2)}
+    .stat:nth-child(4n){border-right:0}.stat strong{display:block;font-family:"Be Vietnam Pro";font-size:46px;letter-spacing:-.045em;margin-bottom:14px}.stat span{font-size:14px;line-height:1.6;color:rgba(255,255,255,.72)}
+
+    .journey-head{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:end;margin-bottom:58px}
+    .timeline{position:relative}.timeline:before{content:"";position:absolute;left:112px;top:14px;bottom:14px;width:1px;background:var(--line)}
+    .year-row{display:grid;grid-template-columns:82px 1fr;gap:60px;position:relative;padding-bottom:38px}
+    .year-row:before{content:"";position:absolute;left:105px;top:15px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue);z-index:2}
+    .year{padding-top:7px;font-family:"Be Vietnam Pro";font-size:20px;font-weight:700;color:var(--blue)}
+    .events{padding:0 0 30px;border-bottom:1px solid #e7ebf8}.events p{margin:0 0 11px;color:#5d6780;font-size:15px;line-height:1.7}.events p:last-child{margin-bottom:0}
+    .events p:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin:0 10px 2px 0}
+
+    .closing{position:relative;text-align:center;padding:96px 0;background:linear-gradient(180deg,#f8faff,#eef2ff)}
+    .closing-logo{width:145px;margin:0 auto 26px}.closing h2{max-width:870px;margin:0 auto;font-family:"Be Vietnam Pro";font-size:clamp(30px,4vw,48px);line-height:1.25;letter-spacing:-.04em;color:var(--blue-deep)}
+    .closing p{max-width:680px;margin:20px auto 0;color:var(--muted);line-height:1.75}
+    footer{padding:34px 0;background:#0a1746;color:rgba(255,255,255,.62);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
+
+    @media(max-width:920px){
+      .nav-links{position:absolute;top:72px;left:20px;right:20px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(20,35,90,.14)}
+      .nav-links.open{display:flex}.nav-links a{padding:13px 12px}.nav-cta{text-align:center;margin-top:6px}.menu-btn{display:block}
+      .hero-grid,.about-grid,.belief-inner,.journey-head,.appeal-grid,.survey-head,.needs-head,.donate-grid{grid-template-columns:1fr}
+      .hero{min-height:auto}.hero-visual{order:-1;min-height:390px}.logo-stage{width:300px;height:300px}.logo-stage img{width:270px}
+      .hero-visual:before{width:340px;height:340px}.hero-visual:after{width:410px;height:410px}.floating-note{right:8%;bottom:18px}
+      .campaign-hero:before{background:linear-gradient(0deg,rgba(8,28,105,.94),rgba(8,28,105,.45)),url("assets/survey/survey-01.jpg") center/cover}
+      .appeal-sticky{position:static}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:360px 240px 240px}.gallery figure:first-child{grid-column:1/3;grid-row:auto}.gallery figure:nth-child(4){grid-column:1/3}
+      .budget-total{align-items:flex-start;flex-direction:column}.need{grid-template-columns:50px 1fr}.need-price{grid-column:2}
+      .stats-ribbon{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2n){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}
+      .belief-mark{display:none}
+    }
+    @media(max-width:600px){
+      .shell{width:min(calc(100% - 28px),var(--max))}
+      .nav-inner{height:64px}.nav-links{top:64px;left:14px;right:14px}.brand img{width:38px;height:38px}.brand{font-size:12px}
+      .hero{padding:98px 0 72px}.hero-grid{gap:26px;text-align:center}.eyebrow{justify-content:center}.hero-copy{font-size:16px;line-height:1.75}.hero-actions{justify-content:center}
+      .hero-visual{min-height:292px}.logo-stage{width:230px;height:230px}.logo-stage img{width:210px}.hero-visual:before{width:262px;height:262px}.hero-visual:after{width:302px;height:302px}.floating-note{display:none}
+      h1{font-size:39px;line-height:1.14}section{padding:78px 0}
+      .campaign-hero{min-height:700px}.campaign-intro{padding:110px 0 58px}.campaign-intro h2{font-size:39px}.campaign-intro p{font-size:16px;line-height:1.72}.campaign-meta{gap:8px}.campaign-meta span{font-size:12px}
+      .appeal-grid{gap:32px}.appeal-lead{font-size:27px}.appeal-body p{font-size:15.5px;line-height:1.82}
+      .survey-head{gap:22px}.gallery{display:flex;overflow:auto;scroll-snap-type:x mandatory;margin-right:-14px;padding-right:14px;gap:10px}.gallery figure,.gallery figure:first-child,.gallery figure:nth-child(4){min-width:82vw;height:430px;grid-column:auto;grid-row:auto;scroll-snap-align:start;border-radius:18px}
+      .budget-total{padding:28px 0}.budget-total strong{font-size:44px}.need{grid-template-columns:34px 1fr;gap:10px;padding:18px 0}.need-index{font-size:11px}.need-title{font-size:14px}.need-price{font-size:14px}
+      .bank{padding:24px 20px;border-radius:23px}.account-row{align-items:flex-start;flex-direction:column}.account-no{font-size:26px}.copy-btn{width:100%}.contact{flex-direction:column;gap:5px}
+      .belief{padding:70px 0}.belief-inner{gap:0}.belief-quote{font-size:25px;line-height:1.58}
+      .about-grid{gap:38px}.photo-wrap:before{inset:20px -10px -18px 18px}.about-photo{border-radius:32px 14px 32px 14px}
+      .stats-ribbon{grid-template-columns:1fr 1fr;margin-top:46px}.stat{padding:22px 15px 24px;min-height:146px}.stat strong{font-size:36px}.stat span{font-size:12.5px}
+      .timeline:before{left:14px}.year-row{grid-template-columns:1fr;gap:8px;padding-left:38px;padding-bottom:28px}.year-row:before{left:8px;top:7px}.year{padding-top:0}.events{padding-bottom:24px}.events p{font-size:14px}
+      .footer-inner{flex-direction:column;text-align:center}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.gallery img{transition:none}}
+  
+    .appeal-download{margin-top:10px}
+
+    /* Survey gallery — balanced 12-column mosaic */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      grid-template-rows:260px 260px 250px;
+      gap:14px;
+    }
+    .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:#e7ebf7}
+    .gallery .g1{grid-column:1/6;grid-row:1/3}
+    .gallery .g2{grid-column:6/9;grid-row:1/2}
+    .gallery .g3{grid-column:9/13;grid-row:1/2}
+    .gallery .g4{grid-column:6/13;grid-row:2/3}
+    .gallery .g5{grid-column:1/5;grid-row:3/4}
+    .gallery .g6{grid-column:5/9;grid-row:3/4}
+    .gallery .g7{grid-column:9/13;grid-row:3/4}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+
+    .journey-head-featured{
+      display:block;
+      margin-bottom:68px;
+      padding-bottom:36px;
+      border-bottom:1px solid var(--line);
+    }
+    .journey-heading-wrap{max-width:920px}
+    .journey-title-line{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:start}
+    .journey-year-range{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:44px;padding:0 16px;border-radius:999px;
+      background:var(--blue-soft);color:var(--blue);
+      font-family:"Be Vietnam Pro";font-size:13px;font-weight:700;letter-spacing:.08em;
+      margin-top:8px;
+    }
+    .journey-title-line .title{max-width:760px}
+    .journey-gallery-cta{display:flex;justify-content:center;margin-top:22px}
+
+    .closing{
+      position:relative;
+      overflow:hidden;
+      text-align:left;
+      padding:112px 0;
+      background:
+        radial-gradient(circle at 12% 18%,rgba(91,119,255,.20),transparent 28%),
+        linear-gradient(145deg,#f8faff 0%,#edf2ff 100%);
+    }
+    .closing-layout{position:relative;z-index:2;display:grid;grid-template-columns:.72fr 1.28fr;gap:92px;align-items:center}
+    .closing-emblem{text-align:center}
+    .closing-logo-ring{
+      width:280px;height:280px;border-radius:50%;
+      margin:0 auto 22px;display:grid;place-items:center;
+      background:#fff;border:1px solid rgba(18,57,239,.12);
+      box-shadow:0 30px 90px rgba(32,55,145,.13);
+    }
+    .closing-logo{width:235px;margin:0}
+    .closing-emblem span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+    .closing-content h2{
+      margin:0;
+      font-family:"Be Vietnam Pro";
+      font-size:clamp(38px,5vw,66px);
+      line-height:1.15;
+      letter-spacing:-.05em;
+      color:var(--blue-deep);
+    }
+    .closing-content p{max-width:700px;margin:24px 0 0;color:var(--muted);font-size:17px;line-height:1.82}
+    .closing-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .closing-orbit{position:absolute;border-radius:50%;border:1px solid rgba(18,57,239,.11)}
+    .orbit-one{width:620px;height:620px;left:-310px;bottom:-330px}
+    .orbit-two{width:480px;height:480px;right:-230px;top:-240px}
+
+    footer{padding:48px 0;background:#091540;color:rgba(255,255,255,.66)}
+    .footer-expanded{
+      display:grid;
+      grid-template-columns:1.25fr 1fr auto;
+      gap:48px;
+      align-items:start;
+      text-align:left;
+    }
+    .footer-about,.footer-contact{display:flex;flex-direction:column;gap:7px}
+    .footer-about strong,.footer-contact strong{color:#fff;font-size:14px}
+    .footer-about span,.footer-contact span,.footer-contact a{font-size:13px;line-height:1.55}
+    .footer-contact a:hover{color:#fff}
+    .footer-copy{font-size:12px;white-space:nowrap}
+
+    @media(max-width:920px){
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:360px 230px 230px 230px}
+      .gallery .g1{grid-column:1/3;grid-row:1}
+      .gallery .g2{grid-column:1;grid-row:2}.gallery .g3{grid-column:2;grid-row:2}
+      .gallery .g4{grid-column:1/3;grid-row:3}
+      .gallery .g5{grid-column:1;grid-row:4}.gallery .g6{grid-column:2;grid-row:4}.gallery .g7{display:none}
+      .closing-layout{grid-template-columns:1fr;gap:44px}
+      .closing-emblem{order:2}.closing-logo-ring{width:230px;height:230px}.closing-logo{width:195px}
+      .footer-expanded{grid-template-columns:1fr 1fr}.footer-copy{grid-column:1/3}
+    }
+    @media(max-width:600px){
+      .gallery{
+        display:flex;
+        overflow:auto;
+        scroll-snap-type:x mandatory;
+        margin-right:-14px;
+        padding-right:14px;
+        gap:10px;
+      }
+      .gallery figure,.gallery .g1,.gallery .g2,.gallery .g3,.gallery .g4,.gallery .g5,.gallery .g6,.gallery .g7{
+        display:block;min-width:82vw;height:430px;grid-column:auto;grid-row:auto;scroll-snap-align:start;border-radius:18px;
+      }
+      .journey-head-featured{margin-bottom:46px;padding-bottom:28px}
+      .journey-title-line{grid-template-columns:1fr;gap:18px}
+      .journey-year-range{justify-self:start;margin-top:0}
+      .journey-title-line .title{font-size:34px;line-height:1.22}
+      .closing{padding:82px 0}
+      .closing-layout{gap:38px;text-align:center}
+      .closing-content h2{font-size:38px}
+      .closing-content p{font-size:15.5px}
+      .closing-actions{justify-content:center}
+      .closing-emblem{order:0}.closing-logo-ring{width:205px;height:205px}.closing-logo{width:175px}
+      .footer-expanded{grid-template-columns:1fr;text-align:center;gap:28px}
+      .footer-copy{grid-column:auto}
+    }
+
+  
+    /* V3.2 — force a complete, gap-free survey mosaic */
+    .survey .gallery{
+      display:grid !important;
+      grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+      grid-template-rows:260px 260px 250px !important;
+      grid-auto-flow:dense !important;
+      gap:14px !important;
+      align-items:stretch !important;
+    }
+    .survey .gallery > figure{
+      width:100% !important;
+      height:100% !important;
+      min-width:0 !important;
+      margin:0 !important;
+      overflow:hidden !important;
+    }
+    .survey .gallery > figure.g1{grid-column:1 / 6 !important;grid-row:1 / 3 !important}
+    .survey .gallery > figure.g2{grid-column:6 / 9 !important;grid-row:1 / 2 !important}
+    .survey .gallery > figure.g3{grid-column:9 / 13 !important;grid-row:1 / 2 !important}
+    .survey .gallery > figure.g4{grid-column:6 / 13 !important;grid-row:2 / 3 !important}
+    .survey .gallery > figure.g5{grid-column:1 / 5 !important;grid-row:3 / 4 !important}
+    .survey .gallery > figure.g6{grid-column:5 / 9 !important;grid-row:3 / 4 !important}
+    .survey .gallery > figure.g7{grid-column:9 / 13 !important;grid-row:3 / 4 !important}
+    .survey .gallery > figure > img{
+      width:100% !important;
+      height:100% !important;
+      object-fit:cover !important;
+    }
+
+    @media(max-width:920px){
+      .survey .gallery{
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+        grid-template-rows:360px 230px 230px 230px !important;
+      }
+      .survey .gallery > figure.g1{grid-column:1 / 3 !important;grid-row:1 / 2 !important}
+      .survey .gallery > figure.g2{grid-column:1 / 2 !important;grid-row:2 / 3 !important}
+      .survey .gallery > figure.g3{grid-column:2 / 3 !important;grid-row:2 / 3 !important}
+      .survey .gallery > figure.g4{grid-column:1 / 3 !important;grid-row:3 / 4 !important}
+      .survey .gallery > figure.g5{grid-column:1 / 2 !important;grid-row:4 / 5 !important}
+      .survey .gallery > figure.g6{grid-column:2 / 3 !important;grid-row:4 / 5 !important}
+      .survey .gallery > figure.g7{display:none !important}
+    }
+
+    @media(max-width:600px){
+      .survey .gallery{
+        display:flex !important;
+        grid-template-columns:none !important;
+        grid-template-rows:none !important;
+        overflow-x:auto !important;
+        gap:10px !important;
+      }
+      .survey .gallery > figure,
+      .survey .gallery > figure.g1,
+      .survey .gallery > figure.g2,
+      .survey .gallery > figure.g3,
+      .survey .gallery > figure.g4,
+      .survey .gallery > figure.g5,
+      .survey .gallery > figure.g6,
+      .survey .gallery > figure.g7{
+        display:block !important;
+        flex:0 0 82vw !important;
+        width:82vw !important;
+        height:430px !important;
+        grid-column:auto !important;
+        grid-row:auto !important;
+      }
+    }
+
 </style>
 </head>
 <body>
-  <main class="container">
-    <img src="logo.png" class="logo" alt="Chắp Cánh Ước Mơ Việt Nam">
-    <h1>Chúng tôi đang nâng cấp Website</h1>
-    <div class="line" aria-hidden="true"></div>
-    <p>Hẹn gặp lại bạn sớm.</p>
-    <footer>© Chắp Cánh Ước Mơ Việt Nam</footer>
-  </main>
+<header class="nav">
+  <div class="shell nav-inner">
+    <a class="brand" href="#top"><img src="logo.png" alt="Logo Chắp Cánh Ước Mơ Việt Nam"><span>NHÓM TÌNH NGUYỆN<br>CHẮP CÁNH ƯỚC MƠ</span></a>
+    <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="#chuong-trinh">Chương trình 2026</a><a href="#gioi-thieu">Giới thiệu</a><a href="#dau-an">Dấu ấn</a><a href="#hanh-trinh">Hành trình</a>
+      <a class="nav-cta" href="#dong-hanh">Cùng đồng hành</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <div class="eyebrow">Từ năm 2005</div>
+        <h1>Chắp cánh cho những <span>ước mơ còn dang dở.</span></h1>
+        <p class="hero-copy">Một hành trình thiện nguyện được khởi đầu bởi những người trẻ cùng chung một trái tim, cùng sống và cống hiến cho một cuộc sống tốt đẹp hơn.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#chuong-trinh">Chương trình sắp tới</a><a class="btn btn-ghost" href="#gioi-thieu">Về Chắp Cánh Ước Mơ</a></div>
+      </div>
+      <div class="hero-visual">
+        <div class="logo-stage"><img src="logo.png" alt="Chắp Cánh Ước Mơ Việt Nam"></div>
+        <div class="floating-note"><strong>20 năm</strong>kiên định với tinh thần thiện nguyện</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="campaign" id="chuong-trinh">
+    <div class="campaign-wrap">
+      <div class="campaign-hero">
+        <div class="shell campaign-intro">
+          <div class="campaign-badge">Chương trình sắp tới</div>
+          <h2>Tiếp sức đến trường sau trận lũ lịch sử.</h2>
+          <p>Chung tay hỗ trợ học sinh có hoàn cảnh khó khăn tại 8 trường thuộc hai xã Hòa Thịnh và Hòa Xuân, tỉnh Đắk Lắk - khu vực huyện Đông Hòa và Tây Hòa, tỉnh Phú Yên cũ.</p>
+          <div class="campaign-meta">
+            <span>22–23/08/2026</span><span>8 trường học</span><span>2 xã</span><span>304.100.000 VNĐ cần vận động</span>
+          </div>
+          <div class="campaign-actions">
+            <a class="btn btn-light" href="#dong-hanh">Cùng đồng hành</a>
+            <a class="btn btn-outline-light" href="thu-van-dong-phu-yen-2026.pdf" target="_blank" rel="noopener">Xem thư vận động PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="appeal">
+    <div class="shell appeal-grid">
+      <div class="appeal-sticky">
+        <div class="kicker">Thư vận động</div>
+        <p class="appeal-lead">Một năm học mới chỉ thực sự bắt đầu khi các em có thể an tâm trở lại lớp.</p>
+      </div>
+      <div class="appeal-body">
+        <p>Trận lũ lịch sử năm 2025 đã để lại nhiều mất mát đối với người dân tại địa bàn tỉnh Đắk Lắk, khu vực Phú Yên cũ. Nhiều gia đình bị ngập sâu, nhà cửa hư hỏng, tài sản và phương tiện mưu sinh bị cuốn trôi. Các em học sinh cũng chịu ảnh hưởng trực tiếp khi sách vở, đồng phục và dụng cụ học tập bị hư hại; nhiều em đứng trước nguy cơ phải gác lại việc học vì hoàn cảnh gia đình vốn khó khăn nay càng thêm cùng cực.</p>
+        <p>Mỗi năm học mới mang theo những ước mơ và cơ hội mới. Nhưng sau thiên tai, điều tưởng chừng giản đơn như tiếp tục mỗi ngày cắp sách đến trường lại trở thành một bài toán khó. Bên cạnh việc khắc phục hậu quả trước mắt, các em rất cần sự đồng hành của cộng đồng để có điều kiện tiếp tục học tập và nuôi dưỡng ước mơ.</p>
+        <p>Chắp Cánh Ước Mơ trân trọng kêu gọi các cơ quan, doanh nghiệp, tổ chức, cá nhân và nhà hảo tâm cùng chung tay trang bị sách vở, cặp sách, đồng phục và dụng cụ học tập; hỗ trợ phục hồi cơ sở vật chất và thiết bị dạy học bị hư hỏng do lũ; đồng thời tiếp thêm nguồn lực để các gia đình sớm ổn định cuộc sống.</p>
+        <p>Mỗi sự chung tay hôm nay không chỉ mang đến một quyển sách, chiếc cặp hay suất học bổng, mà còn trao thêm niềm tin, hy vọng và động lực để các em vượt qua khó khăn, tiếp tục viết nên ước mơ của mình.</p>
+        <a class="btn btn-primary appeal-download" href="thu-van-dong-phu-yen-2026.pdf" download>Tải thư vận động</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="survey">
+    <div class="shell">
+      <div class="survey-head">
+        <div><div class="kicker">Hình ảnh khảo sát</div><h2 class="title">Những nhu cầu được ghi nhận trực tiếp tại trường.</h2></div>
+        <p class="copy">Hình ảnh khảo sát cho thấy điều kiện lớp học, bàn ghế, tài liệu, tủ sách và các vật dụng học tập đang cần được bổ sung hoặc phục hồi trước năm học mới.</p>
+      </div>
+      <div class="gallery" aria-label="Hình ảnh khảo sát tại các trường">
+        <figure class="g1"><img src="assets/survey/survey-01.jpg" alt="Học sinh tại trường trong chuyến khảo sát" loading="lazy"></figure>
+        <figure class="g2"><img src="assets/survey/survey-02.jpg" alt="Tài liệu và bàn ghế cần được phục hồi" loading="lazy"></figure>
+        <figure class="g3"><img src="assets/survey/survey-03.jpg" alt="Cơ sở vật chất tại lớp học" loading="lazy"></figure>
+        <figure class="g4"><img src="assets/survey/survey-04.jpg" alt="Không gian lớp học được khảo sát" loading="lazy"></figure>
+        <figure class="g5"><img src="assets/survey/survey-05.jpg" alt="Tủ sách và sách thư viện tại trường" loading="lazy"></figure>
+        <figure class="g6"><img src="assets/survey/survey-06.jpg" alt="Điều kiện học tập tại điểm trường" loading="lazy"></figure>
+        <figure class="g7"><img src="assets/survey/survey-07.jpg" alt="Hình ảnh khảo sát bổ sung tại trường" loading="lazy"></figure>
+      </div>
+      <p class="gallery-note">Ảnh do Ban tổ chức cung cấp trong đợt khảo sát chuẩn bị cho chương trình Phú Yên 2026.</p>
+    </div>
+  </section>
+
+  <section class="needs">
+    <div class="shell">
+      <div class="needs-head">
+        <div><div class="kicker">Kế hoạch hỗ trợ</div><h2 class="title">Nguồn lực cần thiết để các em trở lại trường.</h2></div>
+        <p class="copy">Các hạng mục được xây dựng từ nhu cầu khảo sát thực tế, bao gồm cơ sở vật chất, đồ dùng học tập, học bổng và phương tiện đến trường.</p>
+      </div>
+      <div class="budget-total"><span>Tổng giá trị hiện kim chương trình cần vận động</span><strong>304.100.000 VNĐ</strong></div>
+      <div class="needs-list">
+        <div class="need"><div class="need-index">01</div><div class="need-title">01 máy lọc nước sạch từ nguồn<span class="need-note">Loại 4 vòi, dung tích 100 lít, hãng Safari</span></div><div class="need-price">31.000.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">02</div><div class="need-title">120 giường ngủ cho trẻ mầm non</div><div class="need-price">21.600.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">03</div><div class="need-title">05 kệ đồ dùng cho lớp mầm non</div><div class="need-price">7.500.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">04</div><div class="need-title">40 bộ bàn ghế cho trường mầm non<span class="need-note">40 bàn và 80 ghế</span></div><div class="need-price">16.800.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">05</div><div class="need-title">254 phần quà đến trường<span class="need-note">Đồng phục, tập trắng, nón, giày và dụng cụ học tập</span></div><div class="need-price">76.200.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">06</div><div class="need-title">03 sổ tiết kiệm cho học sinh mồ côi đặc biệt khó khăn<span class="need-note">30.000.000 VNĐ mỗi sổ</span></div><div class="need-price">90.000.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">07</div><div class="need-title">12 xe đạp cho học sinh THCS đặc biệt khó khăn<span class="need-note">Phù hợp địa hình và chống trơn trượt</span></div><div class="need-price">36.000.000 VNĐ</div></div>
+        <div class="need"><div class="need-index">08</div><div class="need-title">Sách tặng thư viện trường<span class="need-note">Sách tranh, truyện thiếu nhi, sách tham khảo và giáo dục thanh thiếu niên</span></div><div class="need-price">25.000.000 VNĐ</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="donate" id="dong-hanh">
+    <div class="shell donate-grid">
+      <div>
+        <div class="kicker">Cùng đồng hành</div>
+        <h2 class="title">Mỗi sự sẻ chia đều có thể trở thành một điểm tựa.</h2>
+        <p class="copy">Nội dung chuyển khoản: <strong>[Tên] [Số điện thoại] [Thông điệp cá nhân]</strong>. Ví dụ: Cảnh An 0909888765 quyen gop.</p>
+        <div class="contacts">
+          <div class="contact"><span>Thông tin chương trình</span><strong>Phạm Kim An · 0976 227 650</strong></div>
+          <div class="contact"><span>Thông tin chương trình</span><strong>Trần Quang Phát · 0933 688 030</strong></div>
+          <div class="contact"><span>Thông tin chuyển khoản</span><strong>Phạm Duy Chi An · 0938 58 7188</strong></div>
+        </div>
+      </div>
+      <div class="bank">
+        <div class="bank-label">Tài khoản tiếp nhận</div>
+        <div class="bank-name">PHẠM DUY CHI AN</div>
+        <div class="account-row">
+          <div class="account-no" id="accountNumber">0331 0004 75998</div>
+          <button class="copy-btn" type="button" data-copy="0331000475998">Sao chép số tài khoản</button>
+        </div>
+        <div class="bank-details">
+          <div><strong>Ngân hàng:</strong> TMCP Ngoại thương Việt Nam (Vietcombank)</div>
+          <div><strong>Chi nhánh:</strong> Sài Gòn</div>
+          <div><strong>Loại tài khoản:</strong> VNĐ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="belief">
+    <div class="shell belief-inner">
+      <div class="belief-mark">“</div>
+      <p class="belief-quote">Trong dòng chảy cuộc sống, bên cạnh những người có cuộc sống sung túc vẫn còn những phận đời kém may mắn. Và khi một người cần được hỗ trợ, luôn có những tấm lòng sẵn sàng chân thành trao đi.</p>
+    </div>
+  </section>
+
+  <section id="gioi-thieu">
+    <div class="shell about-grid">
+      <div class="photo-wrap"><div class="about-photo"><img src="founding-team.jpg" alt="Các thành viên Chắp Cánh Ước Mơ" loading="lazy"></div></div>
+      <div>
+        <div class="kicker">Giới thiệu</div>
+        <h2 class="title">Hai mươi năm bền bỉ với tinh thần thiện nguyện.</h2>
+        <p class="copy">Chắp Cánh Ước Mơ là một tổ chức phi lợi nhuận, được thành lập ngày 08/05/2005 bởi những sinh viên trẻ đầy nhiệt huyết và chung một trái tim thiện nguyện. Với khát vọng chắp cánh cho những ước mơ còn dang dở, nhóm mong muốn hiện thực hóa và nâng tầm những hoài bão cao đẹp.</p>
+        <p class="copy">Từ ngày đầu thành lập đến nay, Ban điều hành và các Tình nguyện viên luôn sẵn sàng đồng hành, sống và cống hiến hết mình cho một cuộc sống tốt đẹp hơn - nơi ước mơ không còn là giới hạn.</p>
+        <div class="promise">“Khi nào còn những ước mơ cần được chắp cánh, khi đó sẽ còn những bàn tay chắp cánh ước mơ.”</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact" id="dau-an">
+    <div class="shell">
+      <div class="kicker">Dấu ấn hành trình</div><h2 class="title">Những con số được tạo nên từ sự kiên định.</h2>
+      <p class="copy">Mỗi chuyến đi là một lần kết nối những tấm lòng, mang quà tặng, học bổng và sự sẻ chia đến những cộng đồng còn nhiều khó khăn.</p>
+      <div class="stats-ribbon">
+        <div class="stat"><strong>20</strong><span>năm kiên định với tinh thần thiện nguyện</span></div>
+        <div class="stat"><strong>Gần 40</strong><span>chuyến đi từ nhỏ đến lớn</span></div>
+        <div class="stat"><strong>16</strong><span>tỉnh, thành từ Nam chí Bắc</span></div>
+        <div class="stat"><strong>5.300</strong><span>phần quà học tập đã được trao</span></div>
+        <div class="stat"><strong>523</strong><span>suất học bổng dành cho học sinh</span></div>
+        <div class="stat"><strong>02</strong><span>nhà tình thương được trao tặng</span></div>
+        <div class="stat"><strong>01</strong><span>ca phẫu thuật mắt được hỗ trợ</span></div>
+        <div class="stat"><strong>2005–2026</strong><span>một hành trình vẫn đang tiếp nối</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hanh-trinh">
+    <div class="shell">
+      <div class="journey-head journey-head-featured">
+        <div class="journey-heading-wrap">
+          <div class="kicker">Hành trình</div>
+          <div class="journey-title-line">
+            <span class="journey-year-range">2009—2026</span>
+            <h2 class="title">Từ những chuyến đi đầu tiên<br>đến một hành trình vẫn đang tiếp nối.</h2>
+          </div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="year-row"><div class="year">2009</div><div class="events"><p>“Trung thu ấm áp”.</p><p>Hai đợt vận động cứu trợ miền Trung vào tháng 9 và tháng 11.</p></div></div>
+        <div class="year-row"><div class="year">2010</div><div class="events"><p>Xây cầu, phát quà, khám bệnh tại Trà Vinh.</p><p>Phát quà tại Đà Lạt, tổ chức “Ngày hội tuổi thơ”, trao quà và học bổng tại Đồng Tháp.</p><p>Đón Giáng sinh đường phố.</p></div></div>
+        <div class="year-row"><div class="year">2011–2014</div><div class="events"><p>“Đêm nhân ái”, chuỗi “Ngọn lửa ước mơ”, “Kết nối yêu thương” và “Đêm Trăng Yêu Thương”.</p><p>Trao quà, học bổng tại An Giang, Đồng Tháp, Trà Vinh và Sóc Trăng.</p></div></div>
+        <div class="year-row"><div class="year">2015–2018</div><div class="events"><p>Trao quà, học bổng tại Bình Phước, Phú Yên, Ninh Thuận, Lâm Đồng và Cà Mau.</p><p>Trao tặng nhà tình thương và tiếp tục chương trình “Kết nối yêu thương”.</p></div></div>
+        <div class="year-row"><div class="year">2019–2023</div><div class="events"><p>Trao quà, học bổng tại Đắk Lắk, Bạc Liêu, Bình Phước và Tiền Giang.</p><p>Mang nước sạch đến bà con miền Tây tại Bến Tre.</p></div></div>
+        <div class="year-row"><div class="year">2025</div><div class="events"><p>Trao quà và học bổng cho học sinh có hoàn cảnh khó khăn tại Tam Nông, Đồng Tháp.</p></div></div>
+        <div class="year-row"><div class="year">2026</div><div class="events"><p>Tiếp sức đến trường cho học sinh tại khu vực Phú Yên cũ - hành trình tiếp nối.</p></div></div>
+      </div>
+      <div class="journey-gallery-cta">
+        <a class="btn btn-primary" href="https://www.facebook.com/chapcanhuocmo.org/photos" target="_blank" rel="noopener">CCUM Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="closing-orbit orbit-one"></div>
+    <div class="closing-orbit orbit-two"></div>
+    <div class="shell closing-layout">
+      <div class="closing-emblem">
+        <div class="closing-logo-ring">
+          <img class="closing-logo" src="logo.png" alt="Logo Chắp Cánh Ước Mơ Việt Nam">
+        </div>
+        <span>20 năm kết nối yêu thương</span>
+      </div>
+      <div class="closing-content">
+        <div class="kicker">Cùng nhau tạo nên điều tốt đẹp</div>
+        <h2>Mỗi bàn tay góp sức<br>sẽ đưa một ước mơ đến gần hơn.</h2>
+        <p>Một phần quà có thể giúp các em trở lại lớp. Một suất học bổng có thể giữ lại một hành trình học tập. Và một sự đồng hành đúng lúc có thể mở ra một tương lai khác.</p>
+        <div class="closing-actions">
+          <a class="btn btn-primary" href="#dong-hanh">Cùng đồng hành</a>
+          <a class="btn btn-ghost" href="mailto:support@chapcanhuocmo.org">Liên hệ với CCUM</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="shell footer-inner footer-expanded">
+    <div class="footer-about">
+      <strong>Nhóm tình nguyện Chắp Cánh Ước Mơ</strong>
+      <span>là một tổ chức phi lợi nhuận.</span>
+    </div>
+    <div class="footer-contact">
+      <span>Bộ phận Truyền thông</span>
+      <strong>Trần Hùng Cường</strong>
+      <a href="tel:+84906492844">+84 906 492 844</a>
+      <a href="mailto:hungcuongcntv84@gmail.com">hungcuongcntv84@gmail.com</a>
+    </div>
+    <div class="footer-copy">© Chắp Cánh Ước Mơ Việt Nam</div>
+  </div>
+</footer>
+
+<script>
+  const menuButton = document.querySelector('.menu-btn');
+  const menu = document.querySelector('.nav-links');
+  menuButton.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }));
+
+  const copyButton = document.querySelector('.copy-btn');
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.copy);
+      const oldText = copyButton.textContent;
+      copyButton.textContent = 'Đã sao chép';
+      setTimeout(() => copyButton.textContent = oldText, 1800);
+    } catch {
+      copyButton.textContent = '0331000475998';
+    }
+  });
+</script>
 </body>
 </html>
